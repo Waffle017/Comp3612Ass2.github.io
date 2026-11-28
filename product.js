@@ -1,10 +1,17 @@
 import config from './data-minified.json' with { type: 'json' };
-import { addToCart } from './shoppingcart.js'
+import { addToCart, toastDisplay } from './shoppingcart.js'
 
     //Event Listeners
 document.addEventListener("DOMContentLoaded", () => {  
-    displaySingleProduct(config.products[0]);
 
+
+    document.addEventListener("click", (e) => {
+        const link = e.target.closest(".product-card-link");
+        if (!link) return;
+        const product = config.products.find(p => p.id === Number(link.dataset.id));
+        if (product) displaySingleProduct(product);
+    });
+    
     let review = document.querySelector("#reviews");
     let reviewBtn = document.querySelector("#reviewBtn");
     let spec = document.querySelector("#specifications");
@@ -28,8 +35,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
         addToCart(prodId, qtyValue);
-        console.log(prodId);
-        console.log(qtyValue);
+        toastDisplay("Added to cart");
+    });
+
+    let aboutBtn = document.querySelector("#about-open");
+    let aboutDialog = document.querySelector("#about-dialog");
+
+    aboutBtn.addEventListener("click", () =>{ //when someone clicks on the about button open the dialog
+        aboutDialog.showModal();
     });
 
 });
