@@ -189,6 +189,14 @@ body {
   font-weight: 700;
 }
 
+/* h-10 w-10 rounded object-contain */
+.logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.25rem;
+  object-fit: contain;
+}
+
 /* flex gap-4 */
 .main-nav ul {
   display: flex;
@@ -414,6 +422,16 @@ body {
   gap: 0.5rem;
 }
 
+/* bg-blue-100 text-blue-700 text-sm px-3 py-1 rounded-full */
+#tagPills span {
+  border-radius: 9999px;
+  background-color: #dbeafe;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #1d4ed8;
+}
+
 /* text-green-700 */
 #stockStatus {
   color: #15803d;
@@ -452,6 +470,20 @@ body {
   margin-top: 0.5rem;
   background-color: #f3f4f6;
   padding: 1rem;
+}
+
+/* max-h-80 overflow-y-auto */
+#reviews {
+  max-height: 20rem;
+  overflow-y: auto;
+}
+
+/* bg-white p-3 mb-2 rounded */
+#reviews div {
+  margin-bottom: 0.5rem;
+  border-radius: 0.25rem;
+  background-color: #fff;
+  padding: 0.75rem;
 }
 
 
@@ -643,6 +675,18 @@ body {
   padding: 0.25rem;
   border: 1px solid #d1d5db;
   border-radius: 0.25rem;
+}
+/* bg-red-600 text-white rounded px-3 py-1 hover:bg-red-700 */
+.del-btn {
+  background-color: #dc2626;
+  color: #fff;
+  border-radius: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  cursor: pointer;
+}
+
+.del-btn:hover {
+  background-color: #b91c1c;
 }
 
 /* text-blue-700 */
