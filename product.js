@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.addEventListener("click", (e) => {
         const link = e.target.closest(".product-card-link");
-        if (!link) return;
+        if (!link || link.closest("#browse-results")) return;
         const product = config.products.find(p => p.id === Number(link.dataset.id));
         if (product) displaySingleProduct(product);
     });
