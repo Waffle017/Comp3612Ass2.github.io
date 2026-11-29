@@ -226,9 +226,10 @@ document.addEventListener("DOMContentLoaded", () =>{
 
     document.addEventListener("click", (e) => {
         const addBtn = e.target.closest(".add-button");
-        toastDisplay("Added to cart");
+        
         if (!addBtn || addBtn.closest("#browse-results")) return;
         addToCart(Number(addBtn.dataset.id), 1);
+        toastDisplay("Added to cart");
        
     });
 

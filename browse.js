@@ -27,13 +27,16 @@ function displayBrowse(products){
         a.dataset.view = "product";
         a.dataset.id = item.id;
         // card image
+        
         prodImg.className = "product-card-image";
         prodImg.src = item.thumbnail;
         prodImg.alt = item.title;
         //card title
+
         prodH3.className = "product-card-title";
         prodH3.textContent = item.title;
         //card category
+
         p.className = "product-card-category";
         p.textContent = item.category;
 
@@ -41,6 +44,7 @@ function displayBrowse(products){
 
         span.className = "product-card-footer";
         span.textContent = `$${item.price.toFixed(2)}`
+
         //add button
         btn.type = "button";
         btn.className = "add-button";
