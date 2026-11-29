@@ -1,4 +1,5 @@
  
+ let productsRequest = null;
  async function loadProducts(){
     let products = localStorage.getItem("products");
     products = JSON.parse(products);
@@ -16,4 +17,11 @@
         
     }
 
+}
+
+export function getProducts(){
+    if (productsRequest == null){
+    productsRequest = loadProducts();
+    return productsRequest;
+    }
 }
