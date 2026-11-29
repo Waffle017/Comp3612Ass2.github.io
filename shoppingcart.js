@@ -1,4 +1,4 @@
-import config from './data-minified.json' with { type: 'json' };
+import { getProducts } from "./data.js"
 let cart = [];
 
 //shipping price for each method, then each destination
@@ -8,7 +8,8 @@ const shippingRates = {
     priority: { CA: 35, US: 50, INT: 50 }
 };
 
-export function addToCart(productId, quantity){
+export async function addToCart(productId, quantity){
+    const products = await getProducts();
     let foundInCart = null;
         for(let cartProd of cart){
             if (cartProd.id === productId){ //check if the item is already in the cart, if it is set to true
@@ -18,7 +19,7 @@ export function addToCart(productId, quantity){
         if (foundInCart){ //if the item is already in the cart, increase quantity
             foundInCart.quantity += quantity;
         } else {
-            for (let prod of config.products){ // if not in cart add it to the cart array
+            for (let prod of products){ // if not in cart add it to the cart array
                if (prod.id === productId){
                 let product = {id:prod.id, title: prod.title, thumbnail:prod.thumbnail, quantity:quantity, price: prod.price }
                 cart.push(product);
@@ -109,7 +110,6 @@ function displayCart(){
 
             document.querySelector("#cart-rows").appendChild(tr);
 
-            
         }
     }
     updateCartSummary();
@@ -229,6 +229,15 @@ document.addEventListener("DOMContentLoaded", () =>{
         if (!addBtn || addBtn.closest("#browse-results")) return;
         addToCart(Number(addBtn.dataset.id), 1);
     });
+
+    document.addEventListener("click", (e) => {
+        let addBtn = e.target.closest(".add-button");
+        if(addBtn){
+            let id = addBtn.dataset.id;
+            id = Number(id);
+            addToCart(id,1);
+        }
+    })
     
 });
 
