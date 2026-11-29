@@ -1,5 +1,14 @@
 import config from './data-minified.json' with { type: 'json' };
+import { filterByCategory } from './browse.js'
 
+document.addEventListener("DOMContentLoaded", () =>{
+    displayCategory();
+    let categoryList = document.querySelector("#category-list");
+    categoryList.addEventListener("click", (e)=>{
+        let tile = e.target.closest(".category-tile");
+        filterByCategory(tile.dataset.category);
+    })
+});
 
 function createSet(){
     const categorySet = new Set();
@@ -8,12 +17,12 @@ function createSet(){
     }
     return categorySet;
 }
-console.log(categorySet);
+
 
 function setCategoryImage(){
     //loop over the set 
-    let categoryThumbnails = [];
-    for (let category of categorySet){
+    const categoryThumbnails = {};
+    for (let category of createSet()){
         let firstProd = config.products.find(product => product.category == category);
         categoryThumbnails[category] = firstProd.thumbnail;
 
@@ -21,21 +30,36 @@ function setCategoryImage(){
     return categoryThumbnails;
 }
 
-function displayCategory(category){
+function displayCategory(){
     let categoryList = document.querySelector("#category-list");
     categoryList.innerHTML = "";
 
-    for (thumbnails in categoryThumbnails){
+    const categoryThumbnails = setCategoryImage();
+    for (let category in categoryThumbnails){
         let a = document.createElement("a");  
         a.href = "#browse";
-        a.classList = "category-tile";
-        a.dataView = "browse";
-        a.dataCategory = category;
+        a.className = "category-tile";
+        a.dataset.view = "browse";
+        a.dataset.category = category;
 
         let img = document.createElement("img");
+        img.src = categoryThumbnails[category];
+        img.alt = convertName(category)
 
+        let p = document.createElement("p");
+        p.textContent = convertName(category);
+
+        a.appendChild(img);
+        a.appendChild(p);
+        categoryList.appendChild(a);
     }
+}
+//Helper Functions
+function convertName(name){
+    let words = name.split("-");
+    let capitalize = words.map(word => word.charAt(0).toUpperCase() + word.slice(1));
+    let result = capitalize.join(" ");
 
+    return result;
 }
 
-console.log(categoryThumbnails);

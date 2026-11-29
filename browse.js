@@ -118,6 +118,33 @@ function applyFiltersAndSort(){
 
     displayBrowse(filteredArr);
 }
+//Helper Functions
+export function filterByCategory(slug){
+    let categoryInput = document.querySelectorAll("#filter-categories input");
+    for (let checkboxes of categoryInput){
+        if(checkboxes.value == slug){
+            checkboxes.checked = true;
+        } else {
+            checkboxes.checked = false;
+        }
+    }
+    clearFilters();
+    applyFiltersAndSort();
+
+}
+
+function clearFilters(){
+    let filterName = document.querySelector("#filter-name");
+    let filterPriceMin = document.querySelector("#filter-price-min");
+    let filterPriceMax = document.querySelector("#filter-price-max");
+    let filterRate = document.querySelector("#filter-rating input");
+    if (filterRate.value == "0"){
+        filterRate.checked = true;
+    } 
+    filterName.value = "";
+    filterPriceMin.value = "";
+    filterPriceMax.value = "";
+}
 
 document.addEventListener("DOMContentLoaded", () =>{
     

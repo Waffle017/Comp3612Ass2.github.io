@@ -215,12 +215,18 @@
             </div>
         </article>
 
-        <article id="category-view" class="view">
-            <section class="category-hero bg-blue-100 p-8 rounded text-center">
-                <h1 class="text-4xl font-bold">Shop by category</h1>
-                <p>Find what you're looking for.</p>
+        <article id="category-view" class="view" hidden>
+            <section class="category-hero">
+                <img class="category-hero-image"
+                    src="https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/1.webp"
+                    alt="" width="1200" height="400">
+                <div class="category-hero-text">
+                    <h1>Shop by category</h1>
+                    <p>Find what you're looking for.</p>
+                </div>
             </section>
-             <div id="category-list" class="grid grid-cols-4 gap-4 mt-6"></div>
+
+            <div id="category-list"></div>
         </article>
 
         <article id="cart-view" class="view" hidden>
