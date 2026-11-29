@@ -1,15 +1,15 @@
-import config from './data-minified.json' with { type: 'json' };
+import { getProducts } from "./data.js"
 import { addToCart } from './shoppingcart.js'
 
-    //Event Listeners
-document.addEventListener("DOMContentLoaded", () => {  
-    displaySingleProduct(config.products[0]);
-
+//Event Listeners
+document.addEventListener("DOMContentLoaded", async () => {
     let review = document.querySelector("#reviews");
     let reviewBtn = document.querySelector("#reviewBtn");
     let spec = document.querySelector("#specifications");
     let specBtn = document.querySelector("#specBtn");
-
+    const products = await getProducts();
+    
+    displaySingleProduct(products[0])
     
     specBtn.addEventListener("click", () =>{ //when someone clicks on the specification button 
         spec.classList.remove("hidden");
@@ -98,7 +98,6 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelector("#addToCart").dataset.id = product.id;
     }
 
-    displaySingleProduct(config.products[0]);
 
         //helper functions
     function generateStars(rating){

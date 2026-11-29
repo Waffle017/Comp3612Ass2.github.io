@@ -1,7 +1,8 @@
-import config from './data-minified.json' with { type: 'json' };
 import { filterByCategory } from './browse.js'
+import { getProducts } from "./data.js"
 
 document.addEventListener("DOMContentLoaded", () =>{
+    getProducts().then(products => console.log(products.length));
     displayCategory();
     let categoryList = document.querySelector("#category-list");
     categoryList.addEventListener("click", (e)=>{
@@ -10,31 +11,32 @@ document.addEventListener("DOMContentLoaded", () =>{
     })
 });
 
-function createSet(){
+function createSet(products){
     const categorySet = new Set();
-    for (let product of config.products){
+    for (let product of products){
         categorySet.add(product.category);
     }
     return categorySet;
 }
 
 
-function setCategoryImage(){
+function setCategoryImage(products){
     //loop over the set 
     const categoryThumbnails = {};
-    for (let category of createSet()){
-        let firstProd = config.products.find(product => product.category == category);
+    for (let category of createSet(products)){
+        let firstProd = products.find(product => product.category == category);
         categoryThumbnails[category] = firstProd.thumbnail;
 
     }
     return categoryThumbnails;
 }
 
-function displayCategory(){
+async function displayCategory(){
+    const products = await getProducts();
     let categoryList = document.querySelector("#category-list");
     categoryList.innerHTML = "";
 
-    const categoryThumbnails = setCategoryImage();
+    const categoryThumbnails = setCategoryImage(products);
     for (let category in categoryThumbnails){
         let a = document.createElement("a");  
         a.href = "#browse";
