@@ -226,7 +226,7 @@ document.addEventListener("DOMContentLoaded", () =>{
 
     document.addEventListener("click", (e) => {
         const addBtn = e.target.closest(".add-button");
-        if (!addBtn) return;
+        if (!addBtn || addBtn.closest("#browse-results")) return;
         addToCart(Number(addBtn.dataset.id), 1);
     });
     
